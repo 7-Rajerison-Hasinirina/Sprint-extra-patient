@@ -1,0 +1,25 @@
+CREATE DATABASE patient;
+USE patient;
+
+CREATE TABLE IF NOT EXISTS user (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(100) NOT NULL,
+    date_naissance DATE NOT NULL,
+    adresse VARCHAR(255) NOT NULL,
+    cin VARCHAR(50) NOT NULL UNIQUE,
+    telephone VARCHAR(20) NOT NULL,
+    mdp VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE role (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    libelle VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE user_role (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_user INT NOT NULL,
+    id_role INT NOT NULL,
+    FOREIGN KEY (id_user) REFERENCES user(id),
+    FOREIGN KEY (id_role) REFERENCES role(id)
+);

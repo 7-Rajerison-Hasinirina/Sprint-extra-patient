@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <context-param>
+        <param-name>Controllers</param-name>
+        <param-value>com.patient.controller</param-value>
+    </context-param>
+
+    <context-param>
+        <param-name>prefix</param-name>
+        <param-value>/WEB-INF/views</param-value>
+    </context-param>
+
+    <context-param>
+        <param-name>suffix</param-name>
+        <param-value>.jsp</param-value>
+    </context-param>
+
+    <listener>
+        <listener-class>listener.FrameworkContextListener</listener-class>
+    </listener>
+
+    <servlet>
+        <servlet-name>frameworkServlet</servlet-name>
+        <servlet-class>controllers.FrontServletController</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>frameworkServlet</servlet-name>
+        <url-pattern>/</url-pattern>
+    </servlet-mapping>
+
+</web-app>
