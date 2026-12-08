@@ -9,6 +9,7 @@ import annotations.UrlMapping;
 import com.patient.entity.User;
 import com.patient.service.AuthenticationService;
 import com.patient.service.PatientService;
+import com.patient.service.PatientQrCodePublisher;
 import com.patient.service.RoleService;
 import com.patient.service.UserRoleService;
 import com.patient.service.UserService;
@@ -25,17 +26,20 @@ import java.util.Map;
 public class UserController {
 
     private final PatientService patientService;
+    private final PatientQrCodePublisher patientQrCodePublisher;
     private final AuthenticationService authenticationService;
     private final UserService userService;
     private final RoleService roleService;
     private final UserRoleService userRoleService;
 
     public UserController(PatientService patientService,
+            PatientQrCodePublisher patientQrCodePublisher,
             AuthenticationService authenticationService,
             UserService userService,
             RoleService roleService,
             UserRoleService userRoleService) {
         this.patientService = patientService;
+        this.patientQrCodePublisher = patientQrCodePublisher;
         this.authenticationService = authenticationService;
         this.userService = userService;
         this.roleService = roleService;
@@ -145,6 +149,11 @@ public class UserController {
 
         User savedUser = userService.create(user);
         userRoleService.assignRole(savedUser.getId(), roleId);
+        roleService.findById(roleId).ifPresent(role -> {
+            if ("patient".equalsIgnoreCase(role.getLibelle())) {
+                patientQrCodePublisher.publishPatientCreated(savedUser.getId());
+            }
+        });
 
         ModelView modelView = new ModelView("/patient/liste");
         modelView.addAttribute("patients", patientService.findAll());
@@ -195,10 +204,12 @@ public class UserController {
         patient.setCin(cin);
         patient.setTelephone(telephone);
         patient.setMdp(mdp);
-        patientService.create(patient);
+        User savedPatient = patientService.create(patient);
+        patientQrCodePublisher.publishPatientCreated(savedPatient.getId());
 
         ModelView modelView = new ModelView("/patient/liste");
         modelView.addAttribute("patients", patientService.findAll());
+        modelView.addAttribute("success", "Patient ajouté. Le QR code est en cours de génération.");
         return modelView;
     }
 

@@ -31,6 +31,10 @@
 			<artifactId>spring-boot-starter-web</artifactId>
 		</dependency>
 		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-amqp</artifactId>
+		</dependency>
+		<dependency>
 			<groupId>org.mariadb.jdbc</groupId>
 			<artifactId>mariadb-java-client</artifactId>
 			<scope>runtime</scope>
@@ -90,6 +94,14 @@
 				<configuration>
 					<mainClass>com.patient.tool.PatientQrCodeGenerator</mainClass>
 				</configuration>
+				<executions>
+					<execution>
+						<id>run-patient-qr-consumer</id>
+						<configuration>
+							<mainClass>com.patient.consumer.PatientQrCodeConsumer</mainClass>
+						</configuration>
+					</execution>
+				</executions>
 			</plugin>
 		</plugins>
 	</build>
