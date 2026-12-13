@@ -3,10 +3,18 @@ package com.patient.consumer;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import com.google.zxing.BinaryBitmap;
+import com.google.zxing.MultiFormatReader;
+import com.google.zxing.client.j2se.BufferedImageLuminanceSource;
+import com.google.zxing.common.HybridBinarizer;
+
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class PatientQrCodeConsumerTest {
@@ -25,6 +33,17 @@ class PatientQrCodeConsumerTest {
         Path cdnFile = qrCodePath(cdnRoot, 42);
         assertTrue(Files.size(generatedFile) > 0);
         assertArrayEquals(Files.readAllBytes(generatedFile), Files.readAllBytes(cdnFile));
+    }
+
+    @Test
+    void generatedQrCodePointsToThePhpPatientPage() throws Exception {
+        Path generatedRoot = temporaryDirectory.resolve("generated-cdn");
+        Path cdnRoot = temporaryDirectory.resolve("cdn");
+        String patientPageUrl = "http://localhost/patient/fiche-patient.php";
+
+        PatientQrCodeConsumer.generateQrCode(42, generatedRoot, cdnRoot, patientPageUrl);
+
+        assertEquals(patientPageUrl + "?id=42", decode(qrCodePath(generatedRoot, 42)));
     }
 
     @Test
@@ -65,5 +84,11 @@ class PatientQrCodeConsumerTest {
         return root.resolve(Integer.toString(patientId))
                 .resolve("QR-code")
                 .resolve(patientId + "-qr-code.jpeg");
+    }
+
+    private String decode(Path qrCode) throws Exception {
+        BufferedImage image = ImageIO.read(qrCode.toFile());
+        BinaryBitmap bitmap = new BinaryBitmap(new HybridBinarizer(new BufferedImageLuminanceSource(image)));
+        return new MultiFormatReader().decode(bitmap).getText();
     }
 }

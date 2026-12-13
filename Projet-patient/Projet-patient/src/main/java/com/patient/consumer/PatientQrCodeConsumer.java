@@ -21,6 +21,7 @@ import java.util.concurrent.CountDownLatch;
 public final class PatientQrCodeConsumer {
 
     private static final String DEFAULT_QUEUE = "patient.qr-code";
+    private static final String DEFAULT_PATIENT_URL = "http://localhost/patient/fiche-patient.php";
     private static final int QR_CODE_SIZE = 300;
 
     private PatientQrCodeConsumer() {
@@ -94,12 +95,21 @@ public final class PatientQrCodeConsumer {
 
     static void generateQrCode(int patientId, Path outputRoot, Path cdnRoot)
             throws IOException, WriterException {
+        generateQrCode(
+                patientId,
+                outputRoot,
+                cdnRoot,
+                environment("PATIENT_URL", DEFAULT_PATIENT_URL));
+    }
+
+    static void generateQrCode(int patientId, Path outputRoot, Path cdnRoot, String patientUrl)
+            throws IOException, WriterException {
         Path patientDirectory = outputRoot.resolve(Integer.toString(patientId)).resolve("QR-code");
         Files.createDirectories(patientDirectory);
         Path outputFile = patientDirectory.resolve(patientId + "-qr-code.jpeg");
         if (!Files.exists(outputFile)) {
             var matrix = new MultiFormatWriter().encode(
-                    environment("PATIENT_URL", "http://localhost:8080/patients/fiche") + "?id=" + patientId,
+                    patientUrl + "?id=" + patientId,
                     BarcodeFormat.QR_CODE,
                     QR_CODE_SIZE,
                     QR_CODE_SIZE);

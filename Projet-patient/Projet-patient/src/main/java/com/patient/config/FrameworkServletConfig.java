@@ -26,7 +26,8 @@ public class FrameworkServletConfig {
         registration.setName("frameworkServlet");
         registration.setLoadOnStartup(1);
         registration.addUrlMappings("/login", "/logout", "/patients", "/patients/*", "/users", "/users/*",
-                "/api/patients", "/api/patients/*");
+                "/consultations", "/consultations/*", "/api/patients", "/api/patients/*",
+                "/api/medicaments", "/api/medicaments/*");
         registration.addInitParameter("Controllers", "com.patient.controller");
         return registration;
     }
