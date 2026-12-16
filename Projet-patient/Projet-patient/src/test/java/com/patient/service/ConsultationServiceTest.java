@@ -140,6 +140,28 @@ class ConsultationServiceTest {
     }
 
     @Test
+    void rejectsFractionalDailyDoseBeforePersistingConsultation() {
+        configureValidUsers();
+        when(medicamentRepository.existsById(101)).thenReturn(true);
+
+        assertThrows(IllegalArgumentException.class, () -> consultationService.create(
+                2,
+                1,
+                "120/80",
+                new BigDecimal("70.50"),
+                new BigDecimal("36.7"),
+                72,
+                List.of(new MedicationPrescriptionInput(
+                        101,
+                        new BigDecimal("0.5"),
+                        BigDecimal.ZERO,
+                        BigDecimal.ZERO,
+                        3))));
+
+        verify(consultationRepository, never()).save(any(Consultation.class));
+    }
+
+    @Test
     void rejectsUnknownMedicationBeforePersistingConsultation() {
         configureValidUsers();
         when(medicamentRepository.existsById(999)).thenReturn(false);

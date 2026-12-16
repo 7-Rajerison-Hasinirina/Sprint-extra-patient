@@ -181,6 +181,6 @@ public class ConsultationService {
 
     private boolean validDose(BigDecimal dose) {
         return dose != null && dose.signum() >= 0 && dose.compareTo(new BigDecimal("999.99")) <= 0
-                && dose.scale() <= 2;
+                && dose.stripTrailingZeros().scale() <= 0;
     }
 }

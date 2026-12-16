@@ -112,15 +112,15 @@
                                 </div>
                                 <div class="col-md-1">
                                     <label class="form-label">Matin</label>
-                                    <input class="form-control dose-matin" type="number" min="0" max="999.99" step="0.01" required>
+                                    <input class="form-control dose-matin" type="number" min="0" max="999.99" step="1" required>
                                 </div>
                                 <div class="col-md-1">
                                     <label class="form-label">Midi</label>
-                                    <input class="form-control dose-midi" type="number" min="0" max="999.99" step="0.01" required>
+                                    <input class="form-control dose-midi" type="number" min="0" max="999.99" step="1" required>
                                 </div>
                                 <div class="col-md-1">
                                     <label class="form-label">Soir</label>
-                                    <input class="form-control dose-soir" type="number" min="0" max="999.99" step="0.01" required>
+                                    <input class="form-control dose-soir" type="number" min="0" max="999.99" step="1" required>
                                 </div>
                                 <div class="col-md-2">
                                     <label class="form-label">Durée (jours)</label>
